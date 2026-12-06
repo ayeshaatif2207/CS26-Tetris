@@ -1,37 +1,56 @@
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
-Picture img; // Draw everything into this Picture and display() will show it in a window.
+Picture img;
+const int ROWS = 20, COLS = 10, CELL = 30;
+const int BOARD_X = 20, BOARD_Y = 20;
+const int SCREEN_W = 520, SCREEN_H = 640;
 
-int main() {
-    img.W = 300;
-    img.H = 600;
-
-    cout << "Q: quit\n";
-
-    while (display(img, 60)) {
-        if (is_key_pressed('Q')) {
-            close_display();   // display() returns false next time, so the loop ends
-        }
-        // Your game goes here.
+void setPixel(Picture& img, int x, int y, int r, int g, int b) {
+    if (x >= 0 && x < img.W && y >= 0 && y < img.H) {
+        img.pic[y][x][0] = r;
+        img.pic[y][x][1] = g;
+        img.pic[y][x][2] = b;
     }
-
-    return 0;
+}
+void fillRect(Picture& img, int x, int y, int w, int h, int r, int g, int b) {
+    for (int yy = y; yy < y + h; yy++)
+        for (int xx = x; xx < x + w; xx++)
+            setPixel(img, xx, yy, r, g, b);
+}
+void drawBlock(Picture& img, int x, int y, int type) {
+    const int colors[7][3] = {
+        {230,30,30}, {255,215,0}, {20,70,230}, {20,170,40},
+        {255,130,0}, {255,80,170}, {0,160,160}
+    };
+    fillRect(img, x, y, CELL, CELL, 0, 0, 0);
+    fillRect(img, x+1, y+1, CELL-2, CELL-2,
+             colors[type % 7][0], colors[type % 7][1], colors[type % 7][2]);
+}
+void drawBoard(Picture& img, int board[ROWS][COLS]) {
+    fillRect(img, BOARD_X, BOARD_Y, COLS*CELL, ROWS*CELL, 190,230,250);
+    for (int r=0; r<ROWS; r++)
+        for (int c=0; c<COLS; c++)
+            if (board[r][c] != 0)
+                drawBlock(img, BOARD_X+c*CELL, BOARD_Y+r*CELL, board[r][c]-1);
 }
 
+// VERSION 1: Window and empty board.
+// Next milestone: represent and draw a falling Tetris piece.
+int board[ROWS][COLS] = {};
 
-/*
-Build and run on Windows (in the w64devkit terminal that comes with the raylib installer):
-g++ tetris.cpp helper.cpp -o tetris_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
-./tetris_app.exe
+int main() {
+    img.W = SCREEN_W;
+    img.H = SCREEN_H;
 
-Build and run on macOS:
-g++ -std=c++17 tetris.cpp helper.cpp -o tetris_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
-./tetris_app
-
-Build and run on Linux:
-g++ -std=c++17 -O2 tetris.cpp helper.cpp -o tetris_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
-./tetris_app
-*/
+    while (display(img, 60)) {
+        fillRect(img, 0, 0, SCREEN_W, SCREEN_H, 135,206,235);
+        drawBoard(img, board);
+    }
+    close_display();
+    return 0;
+}
