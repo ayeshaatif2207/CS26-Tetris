@@ -39,17 +39,40 @@ void drawBoard(Picture& img, int board[ROWS][COLS]) {
                 drawBlock(img, BOARD_X+c*CELL, BOARD_Y+r*CELL, board[r][c]-1);
 }
 
-// VERSION 1: Window and empty board.
-// Next milestone: represent and draw a falling Tetris piece.
+// VERSION 2: Added piece definitions, random spawning, and piece rendering.
+// Next milestone: add collision checks, movement, and rotation.
 int board[ROWS][COLS] = {};
+int shapes[2][4][4] = {
+    {{0,0,0,0},{1,1,1,1},{0,0,0,0},{0,0,0,0}},
+    {{1,1,0,0},{1,1,0,0},{0,0,0,0},{0,0,0,0}}
+};
+int activeShape[4][4];
+int pieceType = 0, pieceRow = 0, pieceCol = 3;
+
+void spawnPiece() {
+    pieceType = rand() % 2;
+    for (int r=0; r<4; r++)
+        for (int c=0; c<4; c++)
+            activeShape[r][c] = shapes[pieceType][r][c];
+    pieceRow = 0;
+    pieceCol = 3;
+}
+void drawPiece(Picture& img) {
+    for (int r=0; r<4; r++)
+        for (int c=0; c<4; c++)
+            if (activeShape[r][c])
+                drawBlock(img, BOARD_X+(pieceCol+c)*CELL,
+                          BOARD_Y+(pieceRow+r)*CELL, pieceType);
+}
 
 int main() {
-    img.W = SCREEN_W;
-    img.H = SCREEN_H;
-
+    img.W = SCREEN_W; img.H = SCREEN_H;
+    srand((unsigned)time(0));
+    spawnPiece();
     while (display(img, 60)) {
         fillRect(img, 0, 0, SCREEN_W, SCREEN_H, 135,206,235);
         drawBoard(img, board);
+        drawPiece(img);
     }
     close_display();
     return 0;
