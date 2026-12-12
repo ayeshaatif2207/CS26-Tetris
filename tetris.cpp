@@ -693,6 +693,7 @@ void drawPanel(Picture& img) {
 
     drawText(img, PANEL_X, 510, "DOWN FASTER", 2, 40, 80, 130);
     drawText(img, PANEL_X, 530, "SPACE DROP", 2, 40, 80, 130);
+    drawText(img, PANEL_X, 550, "P PAUSE", 2, 40, 80, 130);
 
     drawText(img, PANEL_X, 570, "R RESTART", 2, 40, 80, 130);
     drawText(img, PANEL_X, 590, "Q QUIT", 2, 40, 80, 130);
@@ -785,19 +786,11 @@ int main() {
         }
 
         if (gameState == PLAYING) {
-            handleSideways();
-
-            if (is_key_pressed(UP_KEY) || is_key_pressed('X')) {
-                rotatePiece();
-            }
-
-            if (is_key_pressed(SPACE_KEY)) {
-                hardDrop();
-            } else {
-                updateFalling();
-            }
-        } else if (gameState == GAME_OVER && is_key_pressed('R')) {
-            startGame();
+            handlePlayingInput();
+        } else if (gameState == PAUSED) {
+            handlePausedInput();
+        } else if (gameState == GAME_OVER) {
+            handleGameOverInput();
         }
 
         drawScreen(img);
