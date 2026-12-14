@@ -776,16 +776,17 @@ int main() {
     srand(time(0));
 
     loadHighScore();
-    startGame();
-
     cout << "Tetris started. Press Q to quit.\n";
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
             checkHighScore();
+
             close_display();
         }
 
-        if (gameState == PLAYING) {
+        if (gameState == MENU) {
+            handleMenuInput();
+        } else if (gameState == PLAYING) {
             handlePlayingInput();
         } else if (gameState == PAUSED) {
             handlePausedInput();
