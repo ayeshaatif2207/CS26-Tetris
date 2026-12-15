@@ -55,7 +55,7 @@ int shapes[7][4][4] = {
     },
     {
         {0, 1, 1, 0},
-        {1, 1, 0, 0},
+        {0, 0, 0, 0},
         {0, 0, 0, 0},
         {0, 0, 0, 0}
     },
@@ -776,6 +776,7 @@ int main() {
     srand(time(0));
 
     loadHighScore();
+
     cout << "Tetris started. Press Q to quit.\n";
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
