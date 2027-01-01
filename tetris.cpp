@@ -1,4 +1,4 @@
-// Roll number: 25110
+// Roll number: BSCS25110 Ayesha Atif 
 
 #include "picture.h"
 #include "helper.h"
