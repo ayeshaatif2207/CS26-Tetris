@@ -141,6 +141,8 @@ int pieceRow = 0;
 int pieceCol = 0;
 
 int nextType = 0;
+bool used[7];
+int usedCount = 7;
 
 int score = 0;
 int lines = 0;
@@ -327,10 +329,30 @@ void loadPiece(int type) {
     pieceCol = (COLS - pieceSize) / 2;
 }
 
+
+int pickPiece() {
+    if (usedCount == 7) {
+        for (int i = 0; i < 7; i++) {
+            used[i] = false;
+        }
+
+        usedCount = 0;
+    }
+
+    int type = rand() % 7;
+    while (used[type]) {
+        type = rand() % 7;
+    }
+
+    used[type] = true;
+    usedCount++;
+    return type;
+}
+
 void spawnPiece() {
     loadPiece(nextType);
 
-    nextType = rand() % 7;
+    nextType = pickPiece();
     if (!pieceFits(pieceShape, pieceRow, pieceCol)) {
         endGame();
     }
@@ -520,8 +542,9 @@ void startGame() {
     level = startLevel;
 
     newHighScore = false;
-
-    nextType = rand() % 7;
+    
+    usedCount = 7;
+    nextType = pickPiece();
     gameState = PLAYING;
 
     spawnPiece();
@@ -610,6 +633,26 @@ void drawBoard(Picture& img) {
         }
     }
 }
+// Shows where the piece will land if it is dropped straight down.
+void drawGhostPiece(Picture& img) {
+    int ghostRow = pieceRow;
+    while (pieceFits(pieceShape, ghostRow + 1, pieceCol)) {
+        ghostRow++;
+    }
+
+    int type = pieceType + 1;
+    for (int r = 0; r < 4; r++) {
+        for (int c = 0; c < 4; c++) {
+            if (pieceShape[r][c] == 1) {
+                int x = BOARD_X + (pieceCol + c) * CELL;
+                int y = BOARD_Y + (ghostRow + r) * CELL;
+                fillRect(img, x + 2, y + 2, CELL - 3, CELL - 3, colors[type][0], colors[type][1], colors[type][2]);
+                fillRect(img, x + 5, y + 5, CELL - 9, CELL - 9, 190, 230, 250);
+            }
+        }
+    }
+}
+
 
 void drawCurrentPiece(Picture& img) {
     for (int r = 0; r < 4; r++) {
@@ -757,6 +800,7 @@ void drawScreen(Picture& img) {
 
     drawBoard(img);
     if (gameState == PLAYING || gameState == PAUSED) {
+        drawGhostPiece(img);
         drawCurrentPiece(img);
     }
 
