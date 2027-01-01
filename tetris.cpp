@@ -797,6 +797,7 @@ int main() {
 
         drawScreen(img);
     }
+    checkHighScore();
 
     return 0;
 }
