@@ -1,8 +1,8 @@
 # CS26B Tetris Project
 
-**Name:**
+**Name: Ayesha Atif**
 
-**Roll Number:**
+**Roll Number:BSCS25110**
 
 **Deadline:** 16 December 2026
 
@@ -123,19 +123,57 @@ will lose these marks.
 ---
 
 ## My Project (fill this in)
+A complete Tetris game on a 10 x 20 board. Falling pieces are moved and rotated to fill
+rows. Full rows disappear, and the game ends when a new piece has no room to appear.
 
 **How to use my program (controls):**
-
+| Key | In the game |
+|-----|-------------|
+| Left / Right | Move the piece (hold to keep moving) |
+| Up or X | Rotate clockwise |
+| Down | Fall faster (soft drop) |
+| Space | Drop to the bottom at once (hard drop) |
+| P or Esc | Pause and continue |
+| R | Restart |
+| Q | Quit (works on every screen) |
+ 
+- Menu: Up / Down changes the start level (1 to 10), Enter starts the game.
+- Game over: R plays again, Enter goes back to the menu.
+ 
 - 
 
 **Features that work:**
+- All 7 Tetris pieces, each with its own colour
+- Movement, rotation and collision checks against the walls, floor and other blocks
+- Full rows are cleared, and the rows above move down
+- Score, level and line count shown beside the board
+- The level goes up every 10 lines, and pieces fall faster at each level until level 11
+- Game over when a new piece does not fit
+ 
+**Scoring:**
+ 
+| Action | Points |
+|--------|--------|
+| 1 line | 100 x level |
+| 2 lines at once | 300 x level |
+| 3 lines at once | 500 x level |
+| 4 lines at once | 800 x level |
+| Soft drop | 1 per row |
+| Hard drop | 2 per row |
 
+ 
 - 
 
 **Extra features (bonus):**
-
+- Ghost piece: an outline shows where the piece will land
+- Fair random pieces: each of the 7 pieces appears once before any piece is used again
+- Next piece preview
+- Hard drop
+- Wall kicks: a piece beside a wall or block shifts sideways if it needs room to rotate
+- High score saved in `highscore.txt` and kept between games
+- Start menu with a choice of start level
+- Pause, restart and game over screens
 - 
 
 **Known problems / things that do not work:**
 
-- 
